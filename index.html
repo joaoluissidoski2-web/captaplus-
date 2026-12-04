@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capta+ | Presença digital que conecta</title>
+<meta name="description" content="A Capta+ cria sites, posts para Instagram, cadastro no Google Maps e gerencia tráfego pago para sua empresa ser encontrada e escolhida.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#02040a;--navy:#06122b;--navy2:#0a1d44;--blue:#1e6bff;--cyan:#19b8ff;--text:#eaf1ff;--muted:#9fb0d0;--line:rgba(80,130,255,.22)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Sora',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+header{position:sticky;top:0;z-index:20;background:rgba(2,4,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem}
+.brand img{width:40px;height:40px;border-radius:50%}
+nav{display:flex;gap:26px;font-size:.92rem;color:var(--muted)}
+nav a:hover{color:#fff}
+.btn{display:inline-block;padding:13px 26px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn.main{background:linear-gradient(135deg,var(--blue),#0b3fd0);color:#fff;box-shadow:0 8px 30px rgba(30,107,255,.35)}
+.btn.main:hover{transform:translateY(-2px)}
+.btn.ghost{border-color:var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.hero{padding:96px 0 84px;background:radial-gradient(900px 480px at 78% 20%,rgba(30,107,255,.28),transparent 65%),var(--bg);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08;font-weight:800;letter-spacing:-.02em}
+.hero p{margin:22px 0 32px;color:var(--muted);max-width:52ch;font-size:1.05rem}
+.hero .acts{display:flex;gap:14px;flex-wrap:wrap}
+.hero img{width:100%;max-width:340px;justify-self:center;border-radius:50%;box-shadow:0 0 90px rgba(30,107,255,.45);animation:glow 4s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 130px rgba(25,184,255,.55)}}
+section{padding:84px 0}
+h2{font-size:clamp(1.6rem,3.4vw,2.4rem);line-height:1.15;font-weight:700;letter-spacing:-.01em;max-width:22ch}
+.lead{color:var(--muted);max-width:60ch;margin-top:14px}
+.why{background:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:44px}
+.stat{padding:26px;border:1px solid var(--line);border-radius:14px;background:rgba(2,4,10,.5)}
+.stat h3{font-size:1.1rem;margin-bottom:8px;color:var(--cyan)}
+.stat p{color:var(--muted);font-size:.94rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin-top:44px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.srv{padding:30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
+.srv h3{font-size:1.1rem;margin-bottom:8px}
+.srv p{color:var(--muted);font-size:.94rem}
+.how{background:linear-gradient(180deg,var(--navy),var(--bg))}
+ol{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0;position:relative;max-width:720px}
+ol li{display:grid;grid-template-columns:54px 1fr;gap:18px;padding-bottom:34px;position:relative}
+ol li:not(:last-child)::before{content:"";position:absolute;left:26px;top:54px;bottom:6px;width:2px;background:var(--line)}
+.n{width:54px;height:54px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;color:var(--cyan);background:var(--bg)}
+ol h3{font-size:1.1rem;margin-bottom:4px;padding-top:12px}
+ol p{color:var(--muted);font-size:.95rem}
+.cta{text-align:center;background:radial-gradient(700px 300px at 50% 100%,rgba(30,107,255,.3),transparent 70%)}
+.cta h2{margin:0 auto}.cta .lead{margin:14px auto 30px}
+.cta .acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.tel{display:block;margin-top:26px;font-size:1.4rem;font-weight:700}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* chat */
+#chatBtn{position:fixed;right:20px;bottom:20px;z-index:40;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--blue),#0b3fd0);color:#fff;font-size:26px;box-shadow:0 8px 30px rgba(30,107,255,.5)}
+#chat{position:fixed;right:20px;bottom:92px;z-index:40;width:min(360px,calc(100vw - 40px));height:min(480px,calc(100vh - 120px));background:var(--navy);border:1px solid var(--line);border-radius:16px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#chat.open{display:flex}
+.ch-head{padding:14px 16px;background:var(--navy2);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.ch-head small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.ch-head button{background:none;border:0;color:var(--text);font-size:20px;cursor:pointer}
+#msgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:9px 13px;border-radius:14px;font-size:.9rem;word-wrap:break-word;white-space:pre-wrap}
+.m.visitor{align-self:flex-end;background:var(--blue);border-bottom-right-radius:4px}
+.m.admin,.m.sys{align-self:flex-start;background:var(--navy2);border-bottom-left-radius:4px}
+.ch-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}
+.ch-form input{flex:1;padding:11px 13px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-family:inherit;font-size:.9rem}
+.ch-form button{padding:0 16px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:600;cursor:pointer;font-family:inherit}
+@media(max-width:780px){nav{display:none}.hero .wrap{grid-template-columns:1fr}.hero img{max-width:200px;order:-1}.hero{padding-top:56px}section{padding:60px 0}}
+@media(prefers-reduced-motion:reduce){.hero img{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#topo"><img src="logo.png" alt="Logo Capta+">Capta+</a>
+  <nav><a href="#importancia">Por que importa</a><a href="#servicos">Serviços</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>
+  <a class="btn main" href="#contato">Falar com a Capta+</a>
+</div></header>
+
+<main id="topo">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Sua empresa precisa ser encontrada. Nós cuidamos disso.</h1>
+    <p>A Capta+ monta e gerencia a presença digital da sua empresa: site, Instagram, Google Maps e anúncios. Você atende os clientes, a gente faz eles chegarem até você.</p>
+    <div class="acts"><a class="btn main" href="#contato">Quero começar</a><a class="btn ghost" href="#como">Ver como funciona</a></div>
+  </div>
+  <img src="logo.png" alt="Capta+ presença digital que conecta">
+</div></div>
+
+<section class="why" id="importancia"><div class="wrap">
+  <h2>Quem não aparece na internet perde cliente todos os dias</h2>
+  <p class="lead">Hoje, antes de comprar ou contratar, as pessoas pesquisam. Se sua empresa não aparece, ou aparece desatualizada, o cliente fecha com o concorrente.</p>
+  <div class="stats">
+    <div class="stat"><h3>Ser encontrado</h3><p>Quando alguém procura seu serviço no Google ou no Maps, sua empresa precisa estar na primeira tela.</p></div>
+    <div class="stat"><h3>Passar confiança</h3><p>Site profissional, perfil ativo e avaliações mostram que seu negócio é sério antes do primeiro contato.</p></div>
+    <div class="stat"><h3>Vender com constância</h3><p>Com gestão contínua e anúncios bem feitos, os pedidos chegam todo mês, e não só quando alguém indica.</p></div>
+    <div class="stat"><h3>Ter dados claros</h3><p>Você sabe quanto investiu, quantas pessoas chegaram e o que está funcionando.</p></div>
+  </div>
+</div></section>
+
+<section id="servicos"><div class="wrap">
+  <h2>Tudo o que sua empresa precisa em um só lugar</h2>
+  <div class="services">
+    <div class="srv"><h3>Criação de sites</h3><p>Sites rápidos, bonitos e feitos para o cliente entrar em contato com você pelo celular.</p></div>
+    <div class="srv"><h3>Posts para Instagram</h3><p>Artes e legendas com a identidade da sua marca, para manter o perfil sempre ativo.</p></div>
+    <div class="srv"><h3>Google Maps</h3><p>Cadastro e otimização do perfil da empresa, para aparecer nas buscas perto de quem procura.</p></div>
+    <div class="srv"><h3>Tráfego pago</h3><p>Anúncios no Google e nas redes sociais, com investimento acompanhado de perto.</p></div>
+  </div>
+</div></section>
+
+<section class="how" id="como"><div class="wrap">
+  <h2>Como funciona a parceria</h2>
+  <ol>
+    <li><span class="n">1</span><div><h3>Conversa inicial</h3><p>Você conta sobre a empresa, o público e o que quer alcançar. Sem custo e sem compromisso.</p></div></li>
+    <li><span class="n">2</span><div><h3>Plano sob medida</h3><p>Montamos a estratégia com os serviços que fazem sentido para o seu momento.</p></div></li>
+    <li><span class="n">3</span><div><h3>Colocamos no ar</h3><p>Criamos o site, ajustamos o Maps, produzimos os posts e ativamos os anúncios.</p></div></li>
+    <li><span class="n">4</span><div><h3>Gestão e acompanhamento</h3><p>Monitoramos os resultados, ajustamos o que for preciso e mantemos você informado.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="cta" id="contato"><div class="wrap">
+  <h2>Vamos colocar sua empresa na frente de quem procura por ela?</h2>
+  <p class="lead">Chame a gente pelo WhatsApp, pelo chat aqui do site ou pelo Instagram.</p>
+  <div class="acts">
+    <a class="btn main" href="https://wa.me/5542998753570" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    <a class="btn ghost" href="https://www.instagram.com/capta.plus/" target="_blank" rel="noopener">@capta.plus no Instagram</a>
+  </div>
+  <a class="tel" href="tel:+5542998753570">(42) 99875-3570</a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="ano"></span> Capta+ · Presença digital que conecta.</span><a href="https://www.instagram.com/capta.plus/" target="_blank" rel="noopener">Instagram</a></div></footer>
+
+<button id="chatBtn" aria-label="Abrir bate-papo">💬</button>
+<div id="chat" role="dialog" aria-label="Bate-papo Capta+">
+  <div class="ch-head"><div>Bate-papo Capta+<small>Respondemos o mais rápido possível</small></div><button id="chatX" aria-label="Fechar">×</button></div>
+  <div id="msgs"></div>
+  <form class="ch-form" id="form"><input id="inp" autocomplete="off" maxlength="1000"><button>Enviar</button></form>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+document.getElementById('ano').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id),box=$('chat'),msgs=$('msgs'),inp=$('inp'),form=$('form');
+$('chatBtn').onclick=()=>{box.classList.toggle('open');inp.focus()};
+$('chatX').onclick=()=>box.classList.remove('open');
+function add(text,who){const d=document.createElement('div');d.className='m '+who;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+
+const ok=window.firebaseConfig&&firebaseConfig.apiKey&&firebaseConfig.apiKey!=='COLE_AQUI';
+let db,uid,name=store('capta_name'),started=false;
+add('Olá! Eu sou da Capta+. Como posso ajudar?','sys');
+
+if(!ok){
+  inp.placeholder='Chat indisponível';inp.disabled=true;
+  add('O chat está em manutenção. Fale com a gente pelo WhatsApp: (42) 99875-3570.','sys');
+}else{
+  firebase.initializeApp(firebaseConfig);
+  db=firebase.firestore();
+  if(!name){add('Para começar, qual é o seu nome?','sys');inp.placeholder='Digite seu nome'}else inp.placeholder='Digite sua mensagem';
+  firebase.auth().signInAnonymously().catch(()=>add('Não foi possível conectar ao chat. Use o WhatsApp.','sys'));
+  firebase.auth().onAuthStateChanged(u=>{if(!u)return;uid=u.uid;listen()});
+}
+function listen(){
+  if(started)return;started=true;
+  db.collection('chats').doc(uid).collection('messages').orderBy('createdAt').onSnapshot(s=>{
+    msgs.querySelectorAll('.m.visitor,.m.admin').forEach(e=>e.remove());
+    s.forEach(d=>{const m=d.data();add(m.text,m.from)});
+    if(s.size&&!name)name=store('capta_name')||'Visitante';
+  },()=>{});
+}
+form.onsubmit=async e=>{
+  e.preventDefault();const t=inp.value.trim();if(!t||!ok||!uid)return;inp.value='';
+  if(!name){name=t.slice(0,40);store('capta_name',name);add(name,'visitor');add('Prazer, '+name+'! Escreva sua mensagem.','sys');inp.placeholder='Digite sua mensagem';return}
+  try{
+    const ref=db.collection('chats').doc(uid),ts=firebase.firestore.FieldValue.serverTimestamp();
+    await ref.set({name,lastMessage:t,updatedAt:ts,unread:true},{merge:true});
+    await ref.collection('messages').add({text:t,from:'visitor',createdAt:ts});
+  }catch(err){add('Não foi possível enviar. Tente pelo WhatsApp.','sys')}
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // TROQUE pelo e-mail que você vai usar para entrar no /admin
+    function isAdmin() {
+      return request.auth != null && request.auth.token.email == "SEU_EMAIL@exemplo.com";
+    }
+
+    match /chats/{chatId} {
+      allow read, write: if isAdmin() || (request.auth != null && request.auth.uid == chatId);
+
+      match /messages/{msgId} {
+        allow read: if isAdmin() || (request.auth != null && request.auth.uid == chatId);
+        allow create: if isAdmin() ||
+          (request.auth != null && request.auth.uid == chatId
+            && request.resource.data.from == "visitor"
+            && request.resource.data.text is string
+            && request.resource.data.text.size() <= 1000);
+      }
+    }
+  }
+}
